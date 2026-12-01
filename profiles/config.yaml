@@ -1,158 +1,261 @@
 # ==============================================================================
-# QX-Builder 配置文件 (V5.0 最终稳定版)
-# ==============================================================================
-# 使用说明:
-# 1. 这是一个 YAML 文件，请严格保持缩进。
-# 2. 所有配置都基于 base 底包进行增量修改。
-# 3. 这里的配置覆盖了 Quantumult X 的所有功能节点。
+# Quantumult X 配置 (基于 suversal/qx-config-sync 改造 / 个人使用习惯)
+# 由生成器产出；公开仓库不含机场订阅、不含 MitM 私钥。
+# 说明：filter_remote 与 local_filters.top 在 runner 中以 insert(0) 注入，
+#       src/main.py 已按倒序迭代，故此处列表顺序 == 最终优先级顺序。
 # ==============================================================================
 
-# ------------------------------------------------------------------------------
-# [核心] 基础设置 (Base)
-# ------------------------------------------------------------------------------
-# 你的所有配置都将基于这个文件进行修改
 base:
-  url: "https://ddgksf2013.top/Profile/QuantumultX.conf"
-
-# ------------------------------------------------------------------------------
-# [清洗] 补丁排除 (Patches)
-# ------------------------------------------------------------------------------
-# 在注入新规则前，先“删掉”底包里你不想要的内容
+  url: 'https://ddgksf2013.top/Profile/QuantumultX.conf'
 patches:
-  # 1. 排除不需要的策略组
   policy:
     keywords:
-      - "Hijacking"   # 删掉名字里带 Hijacking 的策略组
-      - "广告"         # 删掉名字里带 广告 的策略组
-      - "static"      # 删除名字里带 static的策略组
-      - "url-latency-benchmark" # 移除策略
-
-  # 2. 排除不需要的 DNS
+      - ''
   dns:
-    # 移除no-ipv6配置，开启ipv6
-    keywords: ["no-ipv6"]
-
-  # 3. 排除不需要的本地分流 (慎用)
+    keywords:
+      - ''
   filter_local:
-     keywords: ["github"]
-
-# ------------------------------------------------------------------------------
-# [通用] 全局设置 (General)
-# ------------------------------------------------------------------------------
-# 这里的 Key-Value 会强制覆盖底包中的对应项
+    keywords:
+      - ''
+  filter_remote:
+    keywords:
+      - ''
+  server_remote:
+    keywords:
+      - ''
+  rewrite_remote:
+    keywords:
+      - ''
+  rewrite_local:
+    keywords:
+      - ''
+  task_local:
+    keywords:
+      - ''
 general:
-# [强烈推荐] 强制修复 GeoIP 源 (解决 2019 年数据过时问题)
-# geoip-url: "https://github.com/Hackl0us/GeoIP2-CN/raw/release/Country.mmdb"
-# [可选] 修改资源解析器
-# resource_parser_url: "https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/resource-parser.js"
-# [可选] 修改测速地址
-# server_check_url: "http://www.gstatic.com/generate_204"
-
-# ------------------------------------------------------------------------------
-# [定义] 策略与 DNS
-# ------------------------------------------------------------------------------
-
-# 1. 自定义 DNS
+  server_check_url: 'http://www.gstatic.com/generate_204'
+  network_check_url: 'http://wifi.vivo.com.cn/generate_204'
+  udp_drop_list: 'QUIC'
+  fallback_udp_policy: 'reject'
+  dns_reject_domain_behavior: 'loopback'
+  dns_exclusion_list: '*.local, 169.254.0.0/16, 224.0.0.0/4, localhost, *.lan, *.arpa, captive.apple.com, connectivitycheck.gstatic.com, www.gstatic.com, wifi.vivo.com.cn, time.apple.com, time-ios.apple.com, time.windows.com, time.nist.gov, pool.ntp.org, push.apple.com, *.push.apple.com, icloud.com, *.icloud.com, icloud.com.cn, *.icloud.com.cn, icloud-content.com, *.icloud-content.com, icloud-content.com.cn, *.icloud-content.com.cn'
+  geoip-url: 'https://github.com/Hackl0us/GeoIP2-CN/raw/release/Country.mmdb'
 dns:
-  # 你的域名走内网DNS
-  #- "server=/suversal.com/192.168.1.1"
-
-# ------------------------------------------------------------------------------
-# [映射] 策略组映射 (Policy Map)
-# ------------------------------------------------------------------------------
-# 作用：将外部规则的 tag 映射到底包真实的策略组名 (Emoji)
-policy_map:
-  us-node: "美国节点"
-  hk-node: "香港节点"
-  direct: "direct"
-  reject: "reject"
-
-# 2. 自定义策略组
+  - 'server=223.5.5.5'
+  - 'server=119.29.29.29'
+policy_map: {}
 policy:
-  - "static=苹果服务, direct, 香港节点, 台湾节点, 美国节点, 日本节点, 狮城节点, proxy, 手动选择, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png"
-  - "static=全球加速, 自动选择, direct, 香港节点, 台湾节点, 日本节点, 狮城节点, 美国节点, proxy, 手动选择, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png"
-  - "static=哔哩哔哩, direct, 香港节点, 台湾节点, 手动选择, 视频节点, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/bilibili.png"
-  - "static=声田音乐, 美国节点, 自动选择, direct, 台湾节点, 香港节点, 日本节点, 狮城节点, proxy, 手动选择, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Spotify.png"
-  - "static=国际媒体, 台湾节点, 自动选择, direct, 香港节点, 日本节点, 美国节点, 狮城节点, proxy, 手动选择, 视频节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Streaming.png"
-  - "static=兜底分流, 自动选择, 全球加速, direct, 香港节点, 台湾节点, 日本节点, 狮城节点, 美国节点, proxy, 手动选择, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Final.png"
-  - "static=手动选择, server-tag-regex=.*, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Available.png"
-  - "static=美国节点, server-tag-regex=(?=.*(美|US|(?i)States|American))^((?!(港|台|日|韩|新)).)*$,img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/US.png"
-  - "static=视频节点, server-tag-regex=.*, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/LineTV.png"
-
-  #默认设置15分钟测速一次，可自行修改check-interval=后面的数值（单位：秒），tolerance=后面的数值不建议修改
-  #将下面的url-latency-benchmark的内容替换成static，并删除[check-interval=900, tolerance=20, ]即可手动选择节点
-  - "url-latency-benchmark=香港节点, server-tag-regex=(?=.*(港|HK|(?i)Hong))^((?!(台|日|韩|新|美)).)*$, check-interval=900, tolerance=20, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/HK.png"
-  - "url-latency-benchmark=台湾节点, server-tag-regex=(?=.*(台|TW|(?i)Taiwan))^((?!(港|日|韩|新|美)).)*$, check-interval=900, tolerance=20, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/TW.png"
-  - "url-latency-benchmark=日本节点, server-tag-regex=(?=.*(日|JP|(?i)Japan))^((?!(港|台|韩|新|美)).)*$, check-interval=900, tolerance=20, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/JP.png"
-  - "url-latency-benchmark=狮城节点, server-tag-regex=(?=.*(新|狮|獅|SG|(?i)Singapore))^((?!(港|台|日|韩|美)).)*$, check-interval=900, tolerance=20, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SG.png"
-  - "url-latency-benchmark=自动选择, server-tag-regex=.*, check-interval=900, tolerance=20, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png"
-
-server_remote:
-# - "https://我的机场.com, tag=机场, enabled=true"
-
-# ------------------------------------------------------------------------------
-# [规则] 分流规则 (Filter)
-# ------------------------------------------------------------------------------
-# 1. 本地分流规则
+  - 'static=香港手动, server-tag-regex=(?!.*(?:剩余流量|到期|过期|重置|公告|官网|客服|套餐|续费|试用|购买|邀请|群组|下次重置|(?i:expire)|(?i:traffic)|(?i:reset)))(?=.*(?:(?<!空)港|HK|(?i:Hong)))^((?!(?:台|TW|(?i:Taiwan)|日|JP|(?i:Japan)|韩|KR|(?i:Korea)|美|US|(?i:States)|(?i:American)|新|狮|獅|SG|(?i:Singapore))).)*$, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/HK.png'
+  - 'url-latency-benchmark=香港节点, server-tag-regex=(?!.*(?<![A-Za-z])(?:[4-9](?:\.\d+)?x|\d\d+(?:\.\d+)?x|3\.[1-9]\d*x|[4-9]倍|\d\d+倍))(?!.*(?:游戏|校园|(?i:game)|(?i:gaming)|(?i:esports)))(?!.*(?:剩余流量|到期|过期|重置|公告|官网|客服|套餐|续费|试用|购买|邀请|群组|下次重置|(?i:expire)|(?i:traffic)|(?i:reset)))(?=.*(?:(?<!空)港|HK|(?i:Hong)))^((?!(?:台|TW|(?i:Taiwan)|日|JP|(?i:Japan)|韩|KR|(?i:Korea)|美|US|(?i:States)|(?i:American)|新|狮|獅|SG|(?i:Singapore))).)*$, check-interval=600, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/HK.png'
+  - 'static=台湾手动, server-tag-regex=(?!.*(?:剩余流量|到期|过期|重置|公告|官网|客服|套餐|续费|试用|购买|邀请|群组|下次重置|(?i:expire)|(?i:traffic)|(?i:reset)))(?=.*(?:台|TW|(?i:Taiwan)))^((?!(?:(?<!空)港|HK|(?i:Hong)|日|JP|(?i:Japan)|韩|KR|(?i:Korea)|美|US|(?i:States)|(?i:American)|新|狮|獅|SG|(?i:Singapore))).)*$, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/TW.png'
+  - 'url-latency-benchmark=台湾节点, server-tag-regex=(?!.*(?<![A-Za-z])(?:[4-9](?:\.\d+)?x|\d\d+(?:\.\d+)?x|3\.[1-9]\d*x|[4-9]倍|\d\d+倍))(?!.*(?:游戏|校园|(?i:game)|(?i:gaming)|(?i:esports)))(?!.*(?:剩余流量|到期|过期|重置|公告|官网|客服|套餐|续费|试用|购买|邀请|群组|下次重置|(?i:expire)|(?i:traffic)|(?i:reset)))(?=.*(?:台|TW|(?i:Taiwan)))^((?!(?:(?<!空)港|HK|(?i:Hong)|日|JP|(?i:Japan)|韩|KR|(?i:Korea)|美|US|(?i:States)|(?i:American)|新|狮|獅|SG|(?i:Singapore))).)*$, check-interval=600, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/TW.png'
+  - 'static=日本手动, server-tag-regex=(?!.*(?:剩余流量|到期|过期|重置|公告|官网|客服|套餐|续费|试用|购买|邀请|群组|下次重置|(?i:expire)|(?i:traffic)|(?i:reset)))(?=.*(?:日|JP|(?i:Japan)))^((?!(?:(?<!空)港|HK|(?i:Hong)|台|TW|(?i:Taiwan)|韩|KR|(?i:Korea)|美|US|(?i:States)|(?i:American)|新|狮|獅|SG|(?i:Singapore))).)*$, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/JP.png'
+  - 'url-latency-benchmark=日本节点, server-tag-regex=(?!.*(?<![A-Za-z])(?:[4-9](?:\.\d+)?x|\d\d+(?:\.\d+)?x|3\.[1-9]\d*x|[4-9]倍|\d\d+倍))(?!.*(?:游戏|校园|(?i:game)|(?i:gaming)|(?i:esports)))(?!.*(?:剩余流量|到期|过期|重置|公告|官网|客服|套餐|续费|试用|购买|邀请|群组|下次重置|(?i:expire)|(?i:traffic)|(?i:reset)))(?=.*(?:日|JP|(?i:Japan)))^((?!(?:(?<!空)港|HK|(?i:Hong)|台|TW|(?i:Taiwan)|韩|KR|(?i:Korea)|美|US|(?i:States)|(?i:American)|新|狮|獅|SG|(?i:Singapore))).)*$, check-interval=600, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/JP.png'
+  - 'static=韩国手动, server-tag-regex=(?!.*(?:剩余流量|到期|过期|重置|公告|官网|客服|套餐|续费|试用|购买|邀请|群组|下次重置|(?i:expire)|(?i:traffic)|(?i:reset)))(?=.*(?:韩|KR|(?i:Korea)))^((?!(?:(?<!空)港|HK|(?i:Hong)|台|TW|(?i:Taiwan)|日|JP|(?i:Japan)|美|US|(?i:States)|(?i:American)|新|狮|獅|SG|(?i:Singapore))).)*$, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/KR.png'
+  - 'url-latency-benchmark=韩国节点, server-tag-regex=(?!.*(?<![A-Za-z])(?:[4-9](?:\.\d+)?x|\d\d+(?:\.\d+)?x|3\.[1-9]\d*x|[4-9]倍|\d\d+倍))(?!.*(?:游戏|校园|(?i:game)|(?i:gaming)|(?i:esports)))(?!.*(?:剩余流量|到期|过期|重置|公告|官网|客服|套餐|续费|试用|购买|邀请|群组|下次重置|(?i:expire)|(?i:traffic)|(?i:reset)))(?=.*(?:韩|KR|(?i:Korea)))^((?!(?:(?<!空)港|HK|(?i:Hong)|台|TW|(?i:Taiwan)|日|JP|(?i:Japan)|美|US|(?i:States)|(?i:American)|新|狮|獅|SG|(?i:Singapore))).)*$, check-interval=600, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/KR.png'
+  - 'static=美国手动, server-tag-regex=(?!.*(?:剩余流量|到期|过期|重置|公告|官网|客服|套餐|续费|试用|购买|邀请|群组|下次重置|(?i:expire)|(?i:traffic)|(?i:reset)))(?=.*(?:美|US|(?i:States)|(?i:American)))^((?!(?:(?<!空)港|HK|(?i:Hong)|台|TW|(?i:Taiwan)|日|JP|(?i:Japan)|韩|KR|(?i:Korea)|新|狮|獅|SG|(?i:Singapore))).)*$, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/US.png'
+  - 'url-latency-benchmark=美国节点, server-tag-regex=(?!.*(?<![A-Za-z])(?:[4-9](?:\.\d+)?x|\d\d+(?:\.\d+)?x|3\.[1-9]\d*x|[4-9]倍|\d\d+倍))(?!.*(?:游戏|校园|(?i:game)|(?i:gaming)|(?i:esports)))(?!.*(?:剩余流量|到期|过期|重置|公告|官网|客服|套餐|续费|试用|购买|邀请|群组|下次重置|(?i:expire)|(?i:traffic)|(?i:reset)))(?=.*(?:美|US|(?i:States)|(?i:American)))^((?!(?:(?<!空)港|HK|(?i:Hong)|台|TW|(?i:Taiwan)|日|JP|(?i:Japan)|韩|KR|(?i:Korea)|新|狮|獅|SG|(?i:Singapore))).)*$, check-interval=600, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/US.png'
+  - 'static=新加坡手动, server-tag-regex=(?!.*(?:剩余流量|到期|过期|重置|公告|官网|客服|套餐|续费|试用|购买|邀请|群组|下次重置|(?i:expire)|(?i:traffic)|(?i:reset)))(?=.*(?:新|狮|獅|SG|(?i:Singapore)))^((?!(?:(?<!空)港|HK|(?i:Hong)|台|TW|(?i:Taiwan)|日|JP|(?i:Japan)|韩|KR|(?i:Korea)|美|US|(?i:States)|(?i:American))).)*$, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SG.png'
+  - 'url-latency-benchmark=新加坡节点, server-tag-regex=(?!.*(?<![A-Za-z])(?:[4-9](?:\.\d+)?x|\d\d+(?:\.\d+)?x|3\.[1-9]\d*x|[4-9]倍|\d\d+倍))(?!.*(?:游戏|校园|(?i:game)|(?i:gaming)|(?i:esports)))(?!.*(?:剩余流量|到期|过期|重置|公告|官网|客服|套餐|续费|试用|购买|邀请|群组|下次重置|(?i:expire)|(?i:traffic)|(?i:reset)))(?=.*(?:新|狮|獅|SG|(?i:Singapore)))^((?!(?:(?<!空)港|HK|(?i:Hong)|台|TW|(?i:Taiwan)|日|JP|(?i:Japan)|韩|KR|(?i:Korea)|美|US|(?i:States)|(?i:American))).)*$, check-interval=600, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SG.png'
+  - 'static=全球手动, server-tag-regex=(?!.*(?:剩余流量|到期|过期|重置|公告|官网|客服|套餐|续费|试用|购买|邀请|群组|下次重置|(?i:expire)|(?i:traffic)|(?i:reset))).*, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png'
+  - 'url-latency-benchmark=自动选择, server-tag-regex=(?!.*(?<![A-Za-z])(?:[4-9](?:\.\d+)?x|\d\d+(?:\.\d+)?x|3\.[1-9]\d*x|[4-9]倍|\d\d+倍))(?!.*(?:游戏|校园|(?i:game)|(?i:gaming)|(?i:esports)))(?!.*(?:剩余流量|到期|过期|重置|公告|官网|客服|套餐|续费|试用|购买|邀请|群组|下次重置|(?i:expire)|(?i:traffic)|(?i:reset))).*, check-interval=600, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Auto.png'
+  - 'available=故障转移, 台湾节点, 日本节点, 韩国节点, 美国节点, 新加坡节点, 全球手动, reject, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Available.png'
+  - 'url-latency-benchmark=Speedtest, server-tag-regex=(?!.*(?<![A-Za-z])(?:[4-9](?:\.\d+)?x|\d\d+(?:\.\d+)?x|3\.[1-9]\d*x|[4-9]倍|\d\d+倍))(?!.*(?:游戏|校园|(?i:game)|(?i:gaming)|(?i:esports)))(?!.*(?:剩余流量|到期|过期|重置|公告|官网|客服|套餐|续费|试用|购买|邀请|群组|下次重置|(?i:expire)|(?i:traffic)|(?i:reset))).*, check-interval=600, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Speedtest.png'
+  - 'static=Gemini, 美国节点, 日本节点, 新加坡节点, reject, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Gemini.png'
+  - 'static=ChatGPT, 美国节点, 日本节点, 新加坡节点, reject, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/OpenAI.png'
+  - 'static=人工智能, 美国节点, 日本节点, 新加坡节点, 韩国节点, reject, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/AI.png'
+  - 'static=Tiktok, 美国节点, 日本节点, 新加坡节点, reject, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/TikTok.png'
+  - 'static=Talkatone, 美国节点, reject, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Telegram.png'
+  - 'static=验证与语音, ChatGPT, 美国节点, 日本节点, 新加坡节点, reject, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Verify.png'
+  - 'static=YouTube, 日本节点, 美国节点, 香港节点, 台湾节点, 自动选择, direct, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/YouTube.png'
+  - 'static=Google, 美国节点, 日本节点, 香港节点, 台湾节点, 自动选择, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Google.png'
+  - 'static=流媒体, 台湾节点, 日本节点, 美国节点, 香港节点, 自动选择, direct, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Streaming.png'
+  - 'static=微软服务, direct, 美国节点, 自动选择, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Microsoft.png'
+  - 'static=苹果服务, direct, 美国节点, 日本节点, 香港节点, 台湾节点, 自动选择, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Apple.png'
+  - 'static=亚马逊, 日本节点, 美国节点, 自动选择, direct, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Amazon.png'
+  - 'static=Telegram, 新加坡节点, 美国节点, 香港节点, 自动选择, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Telegram.png'
+  - 'static=WhatsApp, 新加坡节点, 美国节点, 自动选择, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/WhatsApp.png'
+  - 'static=Instagram, 美国节点, 日本节点, 自动选择, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Instagram.png'
+  - 'static=Facebook, 美国节点, 自动选择, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Facebook.png'
+  - 'static=Twitter, 美国节点, 日本节点, 自动选择, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Twitter.png'
+  - 'static=GitHub, 美国节点, 日本节点, 自动选择, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/GitHub.png'
+  - 'static=Cloudflare, 自动选择, direct, 美国节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Cloudflare.png'
+  - 'static=默认代理, 自动选择, 故障转移, 全球手动, 香港节点, 台湾节点, 日本节点, 韩国节点, 美国节点, 新加坡节点, direct, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Proxy.png'
+  - 'static=漏网之鱼, 自动选择, 故障转移, 全球手动, 香港节点, 台湾节点, 日本节点, 韩国节点, 美国节点, 新加坡节点, direct, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Final.png'
+server_remote: []
 local_filters:
-  # Top: 插到最前面 (优先级最高)
   top:
-    # 方式A: 引用 rules 目录下的文件 (如果文件不存在，脚本会自动跳过不报错)
-    - "file://rules/my_custom.list"
-    # 方式B: 直接写在这里
-    # IPv6 直连（所有 IPv6 流量不走代理）
-    #- "ip6-cidr,::/0,direct"
-
-  # Bottom: 插到最后面 (优先级最低)
+    - 'host, ad.zijieapi.com, reject'
+    - 'host, extlog.snssdk.com, reject'
+    - 'host, mon.snssdk.com, reject'
+    - 'ip-cidr, 17.0.0.0/8, 苹果服务'
+    - 'host-suffix, push.apple.com, 苹果服务'
+    - 'host, static.doubleclick.net, Gemini'
+    - 'host-suffix, ynuf.alipay.com, direct'
+    - 'host-suffix, ilce.alicdn.com, direct'
+    - 'host-suffix, sobot.com, direct'
+    - 'host-suffix, m.suning.com, direct'
+    - 'host, hatch.metaaivm.com, 人工智能'
+    - 'host-suffix, douyin.com, direct'
+    - 'host-suffix, douyinpic.com, direct'
+    - 'host-suffix, douyinstatic.com, direct'
+    - 'host-suffix, douyinvod.com, direct'
+    - 'host-suffix, douyincdn.com, direct'
+    - 'host-suffix, amemv.com, direct'
+    - 'host-suffix, bdurl.net, direct'
+    - 'host-suffix, ixigua.com, direct'
+    - 'host-suffix, byteimg.com, direct'
+    - 'host-suffix, pstatp.com, direct'
+    - 'host-suffix, keyhub.zijieapi.com, direct'
+    - 'host-suffix, sourcecdn.bytegecko.com, direct'
+    - 'host-suffix, snssdk.com, direct'
+    - 'host-suffix, zijieapi.com, direct'
+    - 'host-suffix, ibyteimg.com, Tiktok'
+    - 'host-suffix, -pa.googleapis.com, Gemini'
+    - 'host, openaicomproductionae4b.blob.core.windows.net, ChatGPT'
+    - 'host, copilot.microsoft.com, 人工智能'
+    - 'host-suffix, copilot-proxy.githubusercontent.com, 人工智能'
+    - 'host-suffix, gemini.com, 漏网之鱼'
+    - 'host-suffix, yt3.googleusercontent.com, YouTube'
+    - 'host, yt.be, YouTube'
+    - 'host-suffix, tktn.at, Talkatone'
+    - 'host-suffix, tktn.be, Talkatone'
+    - 'host-suffix, talkatone.com, Talkatone'
+    - 'host-suffix, agkn.com, Talkatone'
+    - 'host-suffix, ip-api.com, Talkatone'
+    - 'ip-cidr, 50.117.27.0/24, Talkatone'
+    - 'ip-cidr, 63.251.124.0/24, Talkatone'
+    - 'ip-cidr, 69.46.75.0/24, Talkatone'
+    - 'ip-cidr, 205.164.56.0/24, Talkatone'
+    - 'host-suffix, challenges.cloudflare.com, 验证与语音'
+    - 'host-suffix, workos.com, 验证与语音'
+    - 'host-suffix, livekit.io, 验证与语音'
   bottom:
-    #- "geoip,cn,direct"
-
-# 2. 远程分流规则引用
+    - 'ip-cidr, 10.0.0.0/8, direct'
+    - 'ip-cidr, 127.0.0.0/8, direct'
+    - 'ip-cidr, 172.16.0.0/12, direct'
+    - 'ip-cidr, 192.168.0.0/16, direct'
+    - 'ip-cidr, 169.254.0.0/16, direct'
+    - 'ip-cidr, 224.0.0.0/4, direct'
+    - 'geoip, cn, direct'
+    - 'final, 漏网之鱼'
 filter_remote:
-  - name: "TikTok"
-    source: "blackmatrix7" # 内置源简写
-    policy: "us-node"
-    tag: "TikTok"
-  - name: "Gemini"
-    source: "blackmatrix7" # 内置源简写
-    policy: "us-node"
-    tag: "Gemini"
-  - name: "Binance"
-    source: "blackmatrix7"
-    policy: "hk-node"
-    tag: "Binance"
-
-# ------------------------------------------------------------------------------
-# [修改] 重写 (Rewrite)
-# ------------------------------------------------------------------------------
-rewrite_local:
-  # 引用文件
-  - "file://rules/my_rewrites.list"
-  # 直接写规则
-  #- "^https://google.cn url 302 https://google.com"
-
-# ------------------------------------------------------------------------------
-# [引用] 远程重写 (Rewrite Remote)
-# ------------------------------------------------------------------------------
+  - name: 'AdvertisingLite'
+    source: 'blackmatrix7'
+    policy: 'reject'
+    tag: 'AdvertisingLite'
+  - name: 'Privacy'
+    source: 'blackmatrix7'
+    policy: 'reject'
+    tag: 'Privacy'
+  - name: 'Netflix'
+    source: 'blackmatrix7'
+    policy: '流媒体'
+    tag: 'Netflix'
+  - name: 'Disney'
+    source: 'blackmatrix7'
+    policy: '流媒体'
+    tag: 'Disney'
+  - name: 'HBO'
+    source: 'blackmatrix7'
+    policy: '流媒体'
+    tag: 'HBO'
+  - name: 'Spotify'
+    source: 'blackmatrix7'
+    policy: '流媒体'
+    tag: 'Spotify'
+  - name: 'BiliBili'
+    source: 'blackmatrix7'
+    policy: '流媒体'
+    tag: 'BiliBili'
+  - name: 'YouTube'
+    source: 'blackmatrix7'
+    policy: 'YouTube'
+    tag: 'YouTube'
+  - name: 'Gemini'
+    source: 'blackmatrix7'
+    policy: 'Gemini'
+    tag: 'Gemini'
+  - name: 'OpenAI'
+    source: 'blackmatrix7'
+    policy: 'ChatGPT'
+    tag: 'OpenAI'
+  - name: 'Claude'
+    source: 'blackmatrix7'
+    policy: '人工智能'
+    tag: 'Claude'
+  - name: 'Anthropic'
+    source: 'blackmatrix7'
+    policy: '人工智能'
+    tag: 'Anthropic'
+  - name: 'Copilot'
+    source: 'blackmatrix7'
+    policy: '人工智能'
+    tag: 'Copilot'
+  - name: 'GoogleSearch'
+    source: 'blackmatrix7'
+    policy: 'Google'
+    tag: 'GoogleSearch'
+  - name: 'Google'
+    source: 'blackmatrix7'
+    policy: 'Google'
+    tag: 'Google'
+  - name: 'Microsoft'
+    source: 'blackmatrix7'
+    policy: '微软服务'
+    tag: 'Microsoft'
+  - name: 'Apple'
+    source: 'blackmatrix7'
+    policy: '苹果服务'
+    tag: 'Apple'
+  - name: 'Amazon'
+    source: 'blackmatrix7'
+    policy: '亚马逊'
+    tag: 'Amazon'
+  - name: 'GitHub'
+    source: 'blackmatrix7'
+    policy: 'GitHub'
+    tag: 'GitHub'
+  - name: 'Cloudflare'
+    source: 'blackmatrix7'
+    policy: 'Cloudflare'
+    tag: 'Cloudflare'
+  - name: 'Speedtest'
+    source: 'blackmatrix7'
+    policy: 'Speedtest'
+    tag: 'Speedtest'
+  - name: 'Whatsapp'
+    source: 'blackmatrix7'
+    policy: 'WhatsApp'
+    tag: 'WhatsApp'
+  - name: 'Instagram'
+    source: 'blackmatrix7'
+    policy: 'Instagram'
+    tag: 'Instagram'
+  - name: 'Facebook'
+    source: 'blackmatrix7'
+    policy: 'Facebook'
+    tag: 'Facebook'
+  - name: 'Twitter'
+    source: 'blackmatrix7'
+    policy: 'Twitter'
+    tag: 'Twitter'
+  - name: 'Telegram'
+    source: 'blackmatrix7'
+    policy: 'Telegram'
+    tag: 'Telegram'
+  - name: 'GlobalMedia'
+    source: 'blackmatrix7'
+    policy: '流媒体'
+    tag: 'GlobalMedia'
+  - name: 'ChinaMax'
+    source: 'blackmatrix7'
+    policy: 'direct'
+    tag: 'ChinaMax'
+rewrite_local: []
 rewrite_remote:
-  - "https://limbopro.com/Adblock4limbo.conf, tag=毒奶特供(去网页广告计划), enabled=true"
-  - "https://raw.githubusercontent.com/Peng-YM/Sub-Store/master/config/QX.snippet, tag=Sub-store(高级订阅管理器), enabled=true"
-  - "https://raw.githubusercontent.com/iab0x00/ProxyRules/main/Rewrite/PluginHub2QX.snippet, tag=Loon订阅转换, enabled=true"
-
-# ------------------------------------------------------------------------------
-# [其他] 任务与节点
-# ------------------------------------------------------------------------------
-task_local:
-# - "file://rules/my_tasks.conf"
-# - "0 9 * * * https://example.com/sign.js, tag=每日签到"
-
-http_backend:
-# http_backend_timeout: "10000"
-
-# ------------------------------------------------------------------------------
-# [高级] 中间人攻击 (MITM)
-# ------------------------------------------------------------------------------
+  - 'https://limbopro.com/Adblock4limbo.conf, tag=毒奶特供(去网页广告计划), enabled=true'
+  - 'https://raw.githubusercontent.com/iab0x00/ProxyRules/main/Rewrite/PluginHub2QX.snippet, tag=Loon订阅转换, enabled=true'
 mitm:
-  # Hostname 列表 (追加/覆盖)
-  # 这是一个很长的字符串，强烈建议放在文件里引用
-  #hostname: "file://rules/my_mitm_hosts.list"
+  skip_validating_cert: 'false'
+  hostname: '-keyhub.zijieapi.com, -snssdk.com, -*.snssdk.com, -amemv.com, -chatgpt.com, -*.chatgpt.com, -openai.com, -*.openai.com, -oaiusercontent.com, -*.oaiusercontent.com, -claude.ai, -*.claude.ai, -anthropic.com, -*.anthropic.com, -claudeusercontent.com, -*.claudeusercontent.com, -*-pa.googleapis.com'

@@ -32,7 +32,7 @@ RULES_DIR = os.path.join(BASE_DIR, "rules")
 # 🔴 GitHub 仓库 Raw 链接前缀配置
 # ==========================================
 # 优先从环境变量读取，读取不到则使用这里配置的值
-URL_RAW_PREFIX = "https://raw.githubusercontent.com/suversal/qx-config-sync/main/rules"
+URL_RAW_PREFIX = "https://raw.githubusercontent.com/angelicmckenzie2369-web/qx-config-sync/main/rules"
 
 # ==========================================
 # 📱 Telegram 通知配置 (可选)
@@ -304,8 +304,9 @@ def main():
                         rules = resolve_rules(manager, content, policy_map)
                         if rules:
                             logger.info(f"⚡️ [Inject] 向 [{section_name}] 注入 {len(rules)} 条规则")
-                            for rule in rules:
-                                # 【修改】对于 rewrite_remote，强制插入到头部 (start)
+                            # rewrite_remote 以 insert(0) 注入，倒序迭代以保持 YAML 中的优先级顺序
+                            seq = list(reversed(rules)) if section_name == "rewrite_remote" else rules
+                            for rule in seq:
                                 if section_name == "rewrite_remote":
                                     manager.add_list_item(section_name, rule, position="start")
                                 else:
@@ -317,7 +318,8 @@ def main():
             if 'top' in config['local_filters']:
                 rules = resolve_rules(manager, config['local_filters']['top'], policy_map)
                 logger.info(f"   └── 注入 Top 规则: {len(rules)} 条")
-                for r in rules: manager.add_list_item("filter_local", r, "start")
+                # insert(0) 注入，倒序迭代以保持 YAML 顺序
+                for r in reversed(rules): manager.add_list_item("filter_local", r, "start")
 
             if 'bottom' in config['local_filters']:
                 rules = resolve_rules(manager, config['local_filters']['bottom'], policy_map)
@@ -331,7 +333,8 @@ def main():
         download_stats = {"success": 0, "failed": 0}
         if remote_conf:
             logger.info("☁️ [Step] 处理远程引用 (Remote Filters)...")
-            for item in remote_conf:
+            # add_remote_rule 以 insert(0) 注入，倒序迭代以保持 YAML 优先级顺序
+            for item in reversed(remote_conf):
                 # 必须是字典格式才能处理
                 if not isinstance(item, dict):
                     continue
