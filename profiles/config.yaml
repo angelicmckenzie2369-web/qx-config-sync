@@ -8,6 +8,9 @@
 base:
   url: 'https://ddgksf2013.top/Profile/QuantumultX.conf'
 patches:
+  header:
+    keywords:
+      - ''
   policy:
     keywords:
       - ''
