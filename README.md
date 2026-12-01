@@ -219,12 +219,18 @@ qx-config-sync/
 ├── images/                   # README 使用的 Quantumult X 操作截图
 ├── rules/                     # 存放本地化后的规则文件
 │   ├── filter_remote/        # 本地化后的远程分流规则
-│   └── rewrite_remote/       # 本地化后的远程重写规则
+│   ├── rewrite_remote/       # 本地化后的远程重写规则
+│   ├── my_custom.list        # 自定义本地分流（可选，示例）
+│   ├── my_mitm_hosts.list    # 自定义 MitM 主机（可选，示例）
+│   └── my_rewrites.list      # 自定义本地重写（可选，示例）
 ├── src/
 │   ├── main.py               # 主程序入口
 │   └── qx_core.py            # 核心处理逻辑
 ├── MyQuantumultX.conf        # [生成] 最终原始配置文件
 ├── MyQuantumultX_Local.conf  # [生成] 本地化后的配置文件（所有规则都存在你仓库，推荐用这个）
+├── Origin_Quantumultx.conf   # 参考用原始配置（未本地化）
+├── PROJECT_DOCUMENTATION.md  # 项目说明文档
+├── requirements.txt          # Python 依赖
 └── README.md
 ```
 
