@@ -143,10 +143,10 @@ local_filters:
     - 'geoip, cn, direct'
     - 'final, 漏网之鱼'
 filter_remote:
-  - name: 'Advertising'
+  - name: 'AdvertisingLite'
     source: 'blackmatrix7'
     policy: 'reject'
-    tag: 'Advertising'
+    tag: 'AdvertisingLite'
   - name: 'Hijacking'
     source: 'blackmatrix7'
     policy: 'reject'
