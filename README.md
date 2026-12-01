@@ -6,14 +6,14 @@ QX-Config-Sync 不只是一套“配置同步脚本”。它首先是一份面�
 
 **不想研究规则语法？直接使用生成好的配置。想自己掌控？Fork 后只维护一份 `config.yaml`，剩下的交给 GitHub Actions。**
 
-[立即使用本地化配置](https://raw.githubusercontent.com/suversal/qx-config-sync/main/MyQuantumultX_Local.conf) · [查看自动构建状态](https://github.com/suversal/qx-config-sync/actions)
+[立即使用本地化配置](https://raw.githubusercontent.com/angelicmckenzie2369-web/qx-config-sync/main/MyQuantumultX_Local.conf) · [查看自动构建状态](https://github.com/angelicmckenzie2369-web/qx-config-sync/actions)
 
 ---
 
 ## 🛡️ 它能做什么
 
 - **一键启用常用去广告规则**：集中管理 App、网页、视频等场景的分流与重写规则。
-- **覆盖常见应用场景**：项目当前整合了微博、知乎、小红书、哔哩哔哩、高德地图、网易、百度网盘、YouTube、Spotify 等相关规则。
+- **覆盖常见应用场景**：当前整合了哔哩哔哩、YouTube、Spotify、Netflix、Disney+、HBO、Google、Microsoft、Apple、Telegram、Twitter 及主流 AI 服务等分流规则。
 - **每天自动更新**：默认每天北京时间 06:00 拉取最新底包和上游规则，无需手动追更。
 - **把远程规则保存到自己的仓库**：降低上游链接失效、限速或变更带来的影响。
 - **保留完整控制权**：所有配置和规则公开可见，可增删、替换、审查，不依赖封闭服务。
@@ -33,7 +33,7 @@ QX-Config-Sync 不只是一套“配置同步脚本”。它首先是一份面�
 2. 复制下面的配置地址：
 
    ```text
-   https://raw.githubusercontent.com/suversal/qx-config-sync/main/MyQuantumultX_Local.conf
+   https://raw.githubusercontent.com/angelicmckenzie2369-web/qx-config-sync/main/MyQuantumultX_Local.conf
    ```
 
 3. 在 Quantumult X 中打开配置文件管理，选择“下载配置”，粘贴地址并导入。
@@ -88,7 +88,7 @@ QX-Config-Sync 不只是一套“配置同步脚本”。它首先是一份面�
 建议先尝试“下载配置”，使用本项目的本地化配置地址：
 
 ```text
-https://raw.githubusercontent.com/suversal/qx-config-sync/main/MyQuantumultX_Local.conf
+https://raw.githubusercontent.com/angelicmckenzie2369-web/qx-config-sync/main/MyQuantumultX_Local.conf
 ```
 
 如果当前网络无法访问 GitHub Raw，可以先在电脑或浏览器中下载 `MyQuantumultX_Local.conf`，发送到 iPhone 后再选择“导入配置”。
@@ -309,7 +309,7 @@ general:
 ### 🔹 `dns` - 自定义 DNS（可选）
 ```yaml
 dns:
-  - "server=/suversal.com/192.168.1.1" # 你的内网域名走内网 DNS
+  - "server=/example.com/192.168.1.1" # 你的内网域名走内网 DNS
 ```
 **作用**：添加自定义 DNS 规则。
 
@@ -332,7 +332,7 @@ policy_map:
 ```yaml
 policy:
   # 1. 自动测速分组：定期自动选延迟最低的节点
-  - "url-latency-benchmark=香港节点, server-tag-regex=(?=.*(港|HK|(?i)Hong))^((?!(台|日|韩|新|美)).)*$, check-interval=900, tolerance=0, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/HK.png"
+  - "url-latency-benchmark=香港节点, server-tag-regex=(?=.*((?<!空)港|HK|(?i:Hong)))^((?!(台|日|韩|新|美)).)*$, check-interval=600, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/HK.png"
 
   # 2. 静态分组：固定包含这些节点/策略
   - "static=苹果服务, direct, 香港节点, 台湾节点, 美国节点, img-url=..."
@@ -345,7 +345,7 @@ policy:
 
 参数说明：
 - `server-tag-regex=正则表达式`：自动从你的订阅里匹配符合规则的节点
-- `check-interval=900`：测速间隔，单位是秒（900秒 = 15分钟）
+- `check-interval=600`：测速间隔，单位是秒（600秒 = 10分钟）；`tolerance=50` 为延迟波动容差
 - `img-url=`：策略组图标链接
 
 ---
@@ -520,12 +520,9 @@ A: Telegram 会通知你构建失败，并且告诉你错误原因。你可以�
     *   [Koolson](https://github.com/Koolson/Qure) - 彩色风格图标
     *   [ddgksf2013](https://github.com/ddgksf2013) - 应用图标
  
- ## Contact
+ ## 反馈
 
-如果你在使用过程中遇到问题，欢迎联系我：
-
-- Telegram: [@suversal](https://t.me/suversal)
-- Email: `contact@suversal.com`
+遇到问题请在本仓库的 [Issues](https://github.com/angelicmckenzie2369-web/qx-config-sync/issues) 反馈。
 
 ---
 

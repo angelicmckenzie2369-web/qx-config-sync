@@ -1,5 +1,5 @@
 # ==============================================================================
-# Quantumult X 配置 (基于 suversal/qx-config-sync 改造 / 个人使用习惯)
+# Quantumult X 配置 (个人自用 / 基于开源模板改造)
 # 由生成器产出；公开仓库不含机场订阅、不含 MitM 私钥。
 # 说明：filter_remote 与 local_filters.top 在 runner 中以 insert(0) 注入，
 #       src/main.py 已按倒序迭代，故此处列表顺序 == 最终优先级顺序。

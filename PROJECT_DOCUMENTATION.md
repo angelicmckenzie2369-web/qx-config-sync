@@ -229,7 +229,7 @@ general:
 
 ```yaml
 dns:
-  - "server=/suversal.com/192.168.1.1"
+  - "server=/example.com/192.168.1.1"
 ```
 
 #### 5. 策略组映射 (Policy Map)

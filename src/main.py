@@ -38,8 +38,8 @@ URL_RAW_PREFIX = "https://raw.githubusercontent.com/angelicmckenzie2369-web/qx-c
 # 📱 Telegram 通知配置 (可选)
 # ==========================================
 # 优先从环境变量读取，读取不到则使用这里配置的值
-TELEGRAM_BOT_TOKEN = "xxx"
-TELEGRAM_CHAT_ID = "xxx"
+TELEGRAM_BOT_TOKEN = ""
+TELEGRAM_CHAT_ID = ""
 
 # KV 类型的节点 (覆盖式)
 KV_SECTIONS = {"general", "mitm", "http_backend"}
@@ -96,69 +96,6 @@ def resolve_rules(manager, raw_rules, mapping=None):
                         rule = rule.replace(f", {k},", f", {v},")
             final_rules.append(rule)
     return final_rules
-
-def localize_remote_rules(manager, github_prefix):
-    """抓取远程链接并保存到本地，替换为自己的仓库链接"""
-    logger.info("🌐 [Localize] 开始抓取并本地化远程规则链接...")
-    sections_to_process = ["filter_remote", "rewrite_remote"]
-    
-    for sec in sections_to_process:
-        if sec not in manager.sections:
-            continue
-            
-        new_lines = []
-        sec_dir = os.path.join(RULES_DIR, sec)
-        if not os.path.exists(sec_dir):
-            os.makedirs(sec_dir)
-            
-        for line in manager.sections[sec]:
-            if not line or line.startswith("#") or line.startswith(";"):
-                new_lines.append(line)
-                continue
-                
-            # 正则匹配提取 URL 和后面的参数(如 tag=xxx)
-            match = re.match(r'^(https?://[^,]+)(.*)$', line.strip())
-            if match:
-                original_url = match.group(1)
-                rest_of_line = match.group(2)
-                
-                # 提取文件名
-                file_name = original_url.split('/')[-1]
-                if "?" in file_name: file_name = file_name.split("?")[0]
-                if not file_name: file_name = "unknown.txt"
-                    
-                local_path = os.path.join(sec_dir, file_name)
-                
-                logger.info(f"⬇️ 正在下载: {file_name}")
-                logger.info(f"   🔗 源地址: {original_url}")
-                logger.info(f"   📁 保存至: {local_path}")
-                
-                try:
-                    # 模拟 QX 客户端的 UA，使用 requests 统一 HTTP 客户端
-                    headers = {'User-Agent': 'Quantumult X/1.0.31'}
-                    response = requests.get(original_url, headers=headers, timeout=1)
-                    response.raise_for_status()
-                    content = response.content
-                    with open(local_path, 'wb') as f:
-                        f.write(content)
-                    size_kb = len(content) / 1024
-                    logger.info(f"   ✅ 下载成功! 文件大小: {size_kb:.2f} KB")
-
-                    # 替换为自己的 GitHub 链接
-                    new_url = f"{github_prefix}/{sec}/{file_name}"
-                    new_lines.append(f"{new_url}{rest_of_line}")
-                    # 间隔1秒避免风控
-                    time.sleep(1)
-                except Exception as e:
-                    logger.error(f"  ❌ 下载失败 {original_url}: {e}")
-                    new_lines.append(line) # 下载失败则保留原链接，防止丢失
-                    # 即使失败也等待1秒，避免频繁请求
-                    time.sleep(1)
-            else:
-                new_lines.append(line)
-                
-        # 更新内存中的配置列表
-        manager.sections[sec] = new_lines
 
 def send_telegram_message(bot_token, chat_id, message):
     """发送 Telegram 消息通知"""
